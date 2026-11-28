@@ -1,6 +1,7 @@
 """API HTTP versionada para el cliente OWL de NetPulse."""
 import json
 import logging
+import os
 
 from odoo import _, http
 from odoo.exceptions import AccessDenied, AccessError, MissingError, UserError, ValidationError
@@ -77,6 +78,41 @@ class NetpulseApiController(http.Controller):
             {"error": "internal_server_error", "message": _("Error interno.")},
             500,
         )
+
+    @http.route(
+        "/netpulse/config",
+        type="http",
+        auth="user",
+        methods=["GET"],
+    )
+    def get_client_config(self, **kwargs):
+        """Entrega al cliente OWL la URL configurada de la API."""
+        if not (
+            request.env.user.has_group(ADMIN_GROUP)
+            or request.env.user.has_group(TECHNICIAN_GROUP)
+        ):
+            return self._response(
+                {"error": "forbidden", "message": _("No tienes permisos.")},
+                403,
+            )
+
+        params = request.env["ir.config_parameter"].sudo()
+        base_url = (
+            os.environ.get("NETPULSE_API_BASE_URL")
+            or params.get_param("netpulse.api_base_url")
+            or ""
+        ).strip()
+
+        if not base_url:
+            return self._response(
+                {
+                    "error": "configuration_error",
+                    "message": _("La URL de la API NetPulse no está configurada."),
+                },
+                500,
+            )
+
+        return self._response({"api_base_url": base_url.rstrip("/")})
 
     @http.route(
         "/api/v1/auth/login",

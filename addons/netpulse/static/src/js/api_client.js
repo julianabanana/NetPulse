@@ -4,16 +4,54 @@
 
 export class NetpulseApiClient {
     constructor(
-        baseUrl = "/api/v1",
+        baseUrl,
         fetchImplementation = globalThis.fetch.bind(globalThis)
     ) {
-        this.baseUrl = baseUrl;
+        this.baseUrl = null;
         this.fetchImplementation = fetchImplementation;
         this.accessToken = null;
         this.currentUser = null;
+
+        if (baseUrl) {
+            this.setBaseUrl(baseUrl);
+        }
+    }
+
+    setBaseUrl(baseUrl) {
+        if (typeof baseUrl !== "string" || !baseUrl.trim()) {
+            throw new Error("La URL de la API NetPulse no es válida.");
+        }
+        this.baseUrl = baseUrl.trim().replace(/\/+$/, "");
+    }
+
+    async loadConfiguration() {
+        const response = await this.fetchImplementation(
+            "/netpulse/config",
+            {
+                method: "GET",
+                credentials: "same-origin",
+                headers: {
+                    Accept: "application/json",
+                },
+            }
+        );
+        const payload = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(
+                payload.message || "No fue posible cargar la configuración de NetPulse."
+            );
+        }
+
+        this.setBaseUrl(payload.api_base_url);
+        return this.baseUrl;
     }
 
     async request(path, options = {}) {
+        if (!this.baseUrl) {
+            throw new Error("La URL de la API NetPulse no está configurada.");
+        }
+
         const headers = new Headers(options.headers || {});
         headers.set("Accept", "application/json");
 

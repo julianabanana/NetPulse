@@ -18,7 +18,14 @@ export class NetpulseIncidentClient extends Component {
         this.assignTechnician = this.assignTechnician.bind(this);
         this.updatePriority = this.updatePriority.bind(this);
 
-        onWillStart(() => this.loadIncidentsIfAuthenticated());
+        onWillStart(async () => {
+            try {
+                await api.loadConfiguration();
+                await this.loadIncidentsIfAuthenticated();
+            } catch (error) {
+                this.state.error = error.message;
+            }
+        });
     }
 
     get incidentListState() {
