@@ -28,7 +28,7 @@ docker run --rm --user root \
 
 echo "==> Pruebas ORM e integración HTTP de Odoo"
 docker compose run --rm odoo \
-    odoo --database=netpulse_test --init=netpulse --update=netpulse \
+    odoo --database=netpulse_test --db-filter='^netpulse_test$' --init=netpulse --update=netpulse \
     --test-enable --stop-after-init --log-level=test
 
 echo "==> Todas las suites terminaron correctamente."
