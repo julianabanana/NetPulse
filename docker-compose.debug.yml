@@ -1,0 +1,6 @@
+services:
+  odoo:
+    build:
+      context: .
+      dockerfile: Dockerfile.debug
+    image: netpulse-odoo-debug

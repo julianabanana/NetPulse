@@ -16,6 +16,7 @@ services:
       - db
     ports:
       - "8069:8069"
+      - "5678:5678"
     environment:
       HOST: db
       USER: ${POSTGRES_USER}
