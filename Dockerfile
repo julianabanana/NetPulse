@@ -17,6 +17,9 @@ FROM odoo:17.0
 # El modulo vive en /mnt/extra-addons (ya esta en el addons_path por defecto).
 COPY --from=build /build/addons/ /mnt/extra-addons/
 COPY --from=build /build/odoo.conf /etc/odoo/odoo.conf
+# netpulse_core se importa como paquete Python (from netpulse_core...);
+# necesita estar en PYTHONPATH, igual que en docker-compose.yml.
+ENV PYTHONPATH=/mnt/extra-addons
 # La imagen base odoo:17.0 ya trae el usuario 'odoo' (no-root) y expone 8069.
 USER odoo
 EXPOSE 8069

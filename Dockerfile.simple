@@ -6,6 +6,7 @@ COPY addons/ /mnt/extra-addons/
 COPY config/odoo.conf /etc/odoo/odoo.conf
 USER root
 RUN python3 -m compileall -q /mnt/extra-addons
+ENV PYTHONPATH=/mnt/extra-addons
 USER odoo
 EXPOSE 8069
 ENTRYPOINT ["odoo"]
