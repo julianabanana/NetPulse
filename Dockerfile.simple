@@ -1,0 +1,12 @@
+# Version de una sola etapa para comparar tamanos (Parte 2, punto d).
+# Todo ocurre en la misma imagen: no se descarta nada de la fase de preparacion.
+FROM odoo:17.0
+WORKDIR /build
+COPY addons/ /mnt/extra-addons/
+COPY config/odoo.conf /etc/odoo/odoo.conf
+USER root
+RUN python3 -m compileall -q /mnt/extra-addons
+USER odoo
+EXPOSE 8069
+ENTRYPOINT ["odoo"]
+CMD ["-c", "/etc/odoo/odoo.conf"]

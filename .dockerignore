@@ -1,0 +1,21 @@
+# .dockerignore: lo que NO se copia a la imagen
+.git/
+.github/
+.vscode/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.pem
+*.key
+*.p12
+pgdata/
+odoo-data/
+filestore/
+*.log
+.coverage
+coverage_html/
+addons/netpulse/coverage_html/
+postman/*.local.json
+node_modules/
+*.pdf

@@ -115,6 +115,18 @@ class NetpulseApiController(http.Controller):
         return self._response({"api_base_url": base_url.rstrip("/")})
 
     @http.route(
+        "/api/v1/salud",
+        type="http",
+        auth="public",
+        methods=["GET"],
+        csrf=False,
+        save_session=False,
+    )
+    def health(self, **kwargs):
+        """Sonda de salud: responde 200 sin autenticación ni acceso a datos."""
+        return self._response({"status": "ok", "service": "netpulse-api"})
+
+    @http.route(
         "/api/v1/auth/login",
         type="http",
         auth="public",
