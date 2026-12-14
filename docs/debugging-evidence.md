@@ -1,6 +1,6 @@
-# Evidencia de depuración — Prototipo 2
+# Evidencia de depuración — Plantilla histórica
 
-Este documento contiene las ubicaciones verificadas en el commit de CI aprobado `920c02c37183931a9bcb096d20607e970ee4133e`. Las columnas de valores observados y capturas deben completarse durante la ejecución real en Odoo; no se deben inventar resultados.
+Este documento es una plantilla histórica basada en el commit de CI aprobado `920c02c37183931a9bcb096d20607e970ee4133e`. Los números de línea corresponden a ese commit; si se usa como guía para NetPulse v1.0.0, deben verificarse de nuevo. Las columnas de valores observados y capturas deben completarse durante una ejecución real en Odoo; no se deben inventar resultados.
 
 ## Flujos obligatorios
 

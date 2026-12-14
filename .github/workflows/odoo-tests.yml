@@ -1,12 +1,16 @@
 name: NetPulse Odoo tests
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     branches:
       - main
+  workflow_dispatch:
 
 concurrency:
-  group: netpulse-prototipo-2-${{ github.ref }}
+  group: netpulse-v1-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
