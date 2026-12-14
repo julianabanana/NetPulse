@@ -261,7 +261,7 @@ docker compose run --rm odoo \
   --stop-after-init --log-level=test
 ```
 
-**Resultado:** la suite completa `bash scripts/test_all.sh` aprobó, incluidas las pruebas `HttpCase` y ORM. El workflow de CI ejecuta estas pruebas en cada push a `main`, en cada pull request y de forma manual.
+**Resultado:** la suite completa `bash scripts/test_all.sh` aprobó, incluidas las pruebas `HttpCase` y ORM. El workflow de CI ejecuta estas pruebas en cada push a `main`, en cada pull request y de forma manual; cuando pasan, un segundo job construye la imagen de Docker del backend (sin publicarla) para verificar que el `Dockerfile` sigue siendo válido.
 
 ### Suite completa
 
