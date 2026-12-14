@@ -4,3 +4,14 @@ services:
       context: .
       dockerfile: Dockerfile.debug
     image: netpulse-odoo-debug
+    command:
+      - python3
+      - -m
+      - debugpy
+      - --listen
+      - 0.0.0.0:5678
+      - --wait-for-client
+      - /usr/bin/odoo
+      - --db_host=db
+      - --db_user=${POSTGRES_USER}
+      - --db_password=${POSTGRES_PASSWORD}
