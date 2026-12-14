@@ -22,23 +22,29 @@ Odoo 17 Community (Python, ORM, OWL/XML) · API HTTP con JWT · PostgreSQL 15 ·
 ## Ejecutar en local
 Requisitos: Docker y Docker Compose.
 
+Desde un clon limpio, un solo comando deja el backend funcionando con datos de ejemplo
+cargados (prueba de fuego del Prototipo Final):
+
 ```bash
 cp .env.example .env            # edite las claves (nunca suba .env)
 # Genere un secreto JWT propio; no use el valor de ejemplo:
 sed -i 's|^NETPULSE_JWT_SECRET=.*|NETPULSE_JWT_SECRET='"$(openssl rand -hex 32)"'|' .env
-docker compose up -d db
-# Primera vez: crea la base "netpulse" e instala el módulo con datos de demostración
-docker compose run --rm odoo odoo -d netpulse -i netpulse --stop-after-init
-docker compose up -d
+docker compose up --build
 ```
 
-Abra http://localhost:8069 e ingrese con `admin` (la base creada por línea de comandos usa la contraseña
-`admin`: **cámbiela de inmediato** en Preferencias → Seguridad de la cuenta).
+En el primer arranque, el contenedor crea la base `netpulse`, instala el módulo y carga los
+datos de demostración (5 dispositivos y un usuario técnico). En los arranques siguientes
+detecta que la base ya existe y solo levanta el servidor; los datos persisten en el volumen
+`pgdata`.
 
-La lista de bases de datos está deshabilitada en `config/odoo.conf`; la inicialización y actualización
-del módulo se realizan mediante los comandos Docker documentados abajo.
+Abra http://localhost:8069 e ingrese con `admin` / `admin` (**cámbiela de inmediato** en
+Preferencias → Seguridad de la cuenta). La lista de bases de datos está deshabilitada en
+`config/odoo.conf`.
 
-Para actualizar el módulo tras cambios de código:
+Para reconstruir desde cero (borra la base y los datos):
+`docker compose down -v && docker compose up --build`
+
+Para actualizar el módulo tras cambios de código sin recrear la base:
 `docker compose run --rm odoo odoo -d netpulse -u netpulse --stop-after-init`
 
 Ejecutar todas las pruebas (cliente, dominio, aplicación, ORM e integración HTTP) desde un clon limpio:
@@ -146,5 +152,6 @@ config/odoo.conf   list_db=False, dbfilter, proxy_mode
 docs/openapi.yaml  especificación OpenAPI 3
 postman/           colección y environment (sin llaves)
 scripts/           monitor alterno vía API externa
-docker-compose.yml · .env.example · .gitignore
+Dockerfile · compose.yaml · .dockerignore · .env.example · .gitignore
+scripts/docker-entrypoint.sh  inicializa la base con datos demo en el primer arranque
 ```

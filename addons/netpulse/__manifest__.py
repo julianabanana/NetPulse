@@ -1,8 +1,7 @@
 {
     "name": "NetPulse",
     "summary": "Monitoreo de red (GNS3) y gestión automática de incidencias",
-    "description": "Convierte las fallas críticas detectadas en GNS3 en incidencias "
-                   "con prioridad, asignación de técnico y trazabilidad.",
+    "description": "Convierte las fallas criticas detectadas en GNS3 en incidencias con prioridad, asignacion de tecnico y trazabilidad.",
     "version": "17.0.1.0.0",
     "category": "Services",
     "author": "Equipo NetPulse - Ingeniería de Software II, UNAL",

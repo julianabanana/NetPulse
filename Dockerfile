@@ -17,11 +17,15 @@ FROM odoo:17.0
 # El modulo vive en /mnt/extra-addons (ya esta en el addons_path por defecto).
 COPY --from=build /build/addons/ /mnt/extra-addons/
 COPY --from=build /build/odoo.conf /etc/odoo/odoo.conf
+# Entrypoint que inicializa la base con datos de demostracion en el primer arranque.
+COPY scripts/docker-entrypoint.sh /usr/local/bin/netpulse-entrypoint.sh
 # netpulse_core se importa como paquete Python (from netpulse_core...);
-# necesita estar en PYTHONPATH, igual que en docker-compose.yml.
+# necesita estar en PYTHONPATH, igual que en compose.yaml.
 ENV PYTHONPATH=/mnt/extra-addons
 # La imagen base odoo:17.0 ya trae el usuario 'odoo' (no-root) y expone 8069.
+USER root
+RUN chmod +x /usr/local/bin/netpulse-entrypoint.sh
 USER odoo
 EXPOSE 8069
-ENTRYPOINT ["odoo"]
+ENTRYPOINT ["/usr/local/bin/netpulse-entrypoint.sh"]
 CMD ["-c", "/etc/odoo/odoo.conf"]
