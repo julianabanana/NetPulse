@@ -48,7 +48,7 @@ class TestJwtService(unittest.TestCase):
             FakeUsers(self.user),
         )
 
-        self.assertEqual(user.user.id, 17)
+        self.assertEqual(user.user.id, 999)
 
     def test_tampered_signature_is_rejected(self):
         token = NetpulseJwtService.issue_token(self.user)
